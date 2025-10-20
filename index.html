@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIPER KNOX - نظام الإدارة المتقدم</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- شاشة التحميل -->
+    <div class="splash-screen" id="splashScreen">
+        <div class="splash-logo">VIPER KNOX</div>
+        <div class="splash-text">جاري التحميل...</div>
+        <div class="progress-bar">
+            <div class="progress" id="progressBar"></div>
+        </div>
+    </div>
+    
+    <!-- شاشة تسجيل الدخول -->
+    <div class="login-container" id="loginContainer">
+        <div class="login-box">
+            <h1 class="login-title">تسجيل الدخول</h1>
+            <input type="text" id="username" class="login-input" placeholder="اسم المستخدم" value="KNOX">
+            <input type="password" id="password" class="login-input" placeholder="كلمة المرور" value="aziz@115">
+            <button class="login-btn" id="loginBtn">تسجيل الدخول</button>
+        </div>
+    </div>
+    
+    <!-- شاشة طلب الصلاحيات -->
+    <div class="permissions-screen" id="permissionsScreen">
+        <h2 class="permissions-title">صلاحيات التطبيق</h2>
+        <div class="permissions-list">
+            <div class="permission-item">
+                <div class="permission-text">الوصول إلى جميع الملفات</div>
+                <div class="permission-toggle" id="filePermission">
+                    <div class="toggle-knob"></div>
+                </div>
+            </div>
+            <div class="permission-item">
+                <div class="permission-text">الظهور فوق التطبيقات</div>
+                <div class="permission-toggle active" id="overlayPermission">
+                    <div class="toggle-knob"></div>
+                </div>
+            </div>
+            <div class="permission-item">
+                <div class="permission-text">الوصول إلى الميكروفون</div>
+                <div class="permission-toggle" id="audioPermission">
+                    <div class="toggle-knob"></div>
+                </div>
+            </div>
+            <div class="permission-item">
+                <div class="permission-text">التقاط الشاشة</div>
+                <div class="permission-toggle" id="screenRecordPermission">
+                    <div class="toggle-knob"></div>
+                </div>
+            </div>
+            <div class="permission-item">
+                <div class="permission-text">الوصول إلى الكاميرا</div>
+                <div class="permission-toggle" id="cameraPermission">
+                    <div class="toggle-knob"></div>
+                </div>
+            </div>
+        </div>
+        <button class="permissions-btn" id="permissionsBtn">متابعة</button>
+    </div>
+    
+    <!-- الشاشة الرئيسية -->
+    <div class="main-screen" id="mainScreen">
+        <!-- شريط الحالة -->
+        <div class="status-bar">
+            <div class="status-left">
+                <span class="fps-counter" id="fpsCounter">FPS: 60</span>
+                <span class="ping-counter" id="pingCounter">PING: 24ms</span>
+                <span class="gpu-info" id="gpuInfo">GPU: Mali-G72</span>
+            </div>
+            <div class="status-center">
+                <span id="currentTime">12:00</span>
+            </div>
+            <div class="status-right">
+                <span class="battery-level" id="batteryLevel">78%</span>
+                <i class="fas fa-battery-three-quarters"></i>
+            </div>
+        </div>
+        
+        <!-- شعار VIPER العلوي -->
+        <div class="viper-overlay">
+            <div class="viper-text">KNOWING VIP . VIPER . 1V.6</div>
+        </div>
+        
+        <!-- زر VIPER -->
+        <div class="viper-btn" id="viperBtn">VIPER</div>
+        
+        <!-- زر الإضافة -->
+        <div class="add-app-btn" id="addAppBtn">+</div>
+        
+        <!-- لوحة VIPER -->
+        <div class="viper-panel" id="viperPanel">
+            <div class="panel-header">
+                <div class="panel-title">إعدادات VIPER</div>
+                <div class="panel-controls">
+                    <div class="panel-btn" id="panelHide">
+                        <i class="fas fa-eye-slash"></i>
+                    </div>
+                    <div class="panel-btn" id="panelClose">
+                        <i class="fas fa-times"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="panel-content" id="panelContent">
+                <!-- سيتم إضافة الميزات هنا عبر JavaScript -->
+            </div>
+        </div>
+        
+        <!-- قائمة التطبيقات -->
+        <div class="apps-container" id="appsContainer">
+            <div class="apps-title">تطبيقاتي</div>
+            <div class="apps-grid" id="appsGrid">
+                <!-- سيتم إضافة التطبيقات هنا عبر JavaScript -->
+            </div>
+        </div>
+        
+        <!-- لوحة الألعاب -->
+        <div class="game-panel" id="gamePanel">
+            <div class="game-header">
+                <div class="game-title" id="gameTitle">لعبة</div>
+                <div class="game-controls">
+                    <div class="game-btn" id="gameRecord">
+                        <i class="fas fa-record-vinyl"></i>
+                    </div>
+                    <div class="game-btn" id="gameScreenshot">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                    <div class="game-btn" id="gameClose">
+                        <i class="fas fa-times"></i>
+                    </div>
+                </div>
+            </div>
+            <iframe class="game-frame" id="gameFrame" src="about:blank"></iframe>
+        </div>
+        
+        <!-- الدعم الفني -->
+        <div class="support-panel" id="supportPanel">
+            <div class="support-header">
+                <div class="support-title">الدعم الفني</div>
+                <div class="panel-btn" id="supportClose">
+                    <i class="fas fa-times"></i>
+                </div>
+            </div>
+            <div class="support-content" id="supportContent">
+                <div class="message bot-message">
+                    مرحبًا! أنا مساعد VIPER KNOX. كيف يمكنني مساعدتك؟
+                </div>
+            </div>
+            <div class="support-input">
+                <input type="text" id="supportInput" placeholder="اكتب رسالتك هنا...">
+                <div class="support-send" id="supportSend">
+                    <i class="fas fa-paper-plane"></i>
+                </div>
+            </div>
+        </div>
+        
+        <!-- المدير -->
+        <div class="manager-panel" id="managerPanel">
+            <div class="manager-header">
+                <div class="manager-title">مدير الأوامر</div>
+                <div class="panel-btn" id="managerClose">
+                    <i class="fas fa-times"></i>
+                </div>
+            </div>
+            <div class="manager-content">
+                <textarea class="code-editor" id="codeEditor" placeholder="أدخل كود Lua هنا...">print("مرحبًا بك في VIPER KNOX!")</textarea>
+                <div class="manager-buttons">
+                    <button class="manager-btn run-btn" id="runCode">تشغيل</button>
+                    <button class="manager-btn clear-btn" id="clearCode">مسح</button>
+                    <button class="manager-btn save-btn" id="saveCode">حفظ</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- المتجر -->
+        <div class="store-panel" id="storePanel">
+            <div class="store-header">
+                <div class="store-title">متجر VIPER</div>
+                <div class="panel-btn" id="storeClose">
+                    <i class="fas fa-times"></i>
+                </div>
+            </div>
+            <div class="store-content">
+                <div class="store-grid" id="storeGrid">
+                    <!-- سيتم إضافة العناصر هنا عبر JavaScript -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- الإعدادات -->
+        <div class="settings-panel" id="settingsPanel">
+            <div class="settings-header">
+                <div class="settings-title">الإعدادات</div>
+                <div class="panel-btn" id="settingsClose">
+                    <i class="fas fa-times"></i>
+                </div>
+            </div>
+            <div class="settings-content" id="settingsContent">
+                <!-- سيتم إضافة الإعدادات هنا عبر JavaScript -->
+            </div>
+        </div>
+        
+        <!-- التخصيص -->
+        <div class="customize-panel" id="customizePanel">
+            <div class="customize-header">
+                <div class="customize-title">التخصيص</div>
+                <div class="panel-btn" id="customizeClose">
+                    <i class="fas fa-times"></i>
+                </div>
+            </div>
+            <div class="customize-content" id="customizeContent">
+                <!-- سيتم إضافة خيارات التخصيص هنا عبر JavaScript -->
+            </div>
+        </div>
+        
+        <!-- الملفات -->
+        <div class="files-panel" id="filesPanel">
+            <div class="files-header">
+                <div class="files-title">مدير الملفات</div>
+                <div class="panel-btn" id="filesClose">
+                    <i class="fas fa-times"></i>
+                </div>
+            </div>
+            <div class="files-content" id="filesContent">
+                <!-- سيتم إضافة الملفات هنا عبر JavaScript -->
+            </div>
+        </div>
+        
+        <!-- المكتبة -->
+        <div class="library-panel" id="libraryPanel">
+            <div class="library-header">
+                <div class="library-title">مكتبة الوسائط</div>
+                <div class="panel-btn" id="libraryClose">
+                    <i class="fas fa-times"></i>
+                </div>
+            </div>
+            <div class="library-content" id="libraryContent">
+                <!-- سيتم إضافة الوسائط هنا عبر JavaScript -->
+            </div>
+        </div>
+        
+        <!-- الكاميرا -->
+        <div class="camera-panel" id="cameraPanel">
+            <div class="camera-header">
+                <div class="camera-title">الكاميرا</div>
+                <div class="panel-btn" id="cameraClose">
+                    <i class="fas fa-times"></i>
+                </div>
+            </div>
+            <div class="camera-content" id="cameraContent">
+                <!-- سيتم إضافة الكاميرا هنا عبر JavaScript -->
+            </div>
+        </div>
+        
+        <!-- المتصفح -->
+        <div class="browser-panel" id="browserPanel">
+            <div class="browser-header">
+                <div class="browser-controls">
+                    <div class="browser-btn" id="browserBack">
+                        <i class="fas fa-arrow-left"></i>
+                    </div>
+                    <div class="browser-btn" id="browserForward">
+                        <i class="fas fa-arrow-right"></i>
+                    </div>
+                    <div class="browser-btn" id="browserReload">
+                        <i class="fas fa-redo"></i>
+                    </div>
+                    <div class="browser-btn" id="browserHome">
+                        <i class="fas fa-home"></i>
+                    </div>
+                </div>
+                <div class="browser-url-bar">
+                    <input type="text" class="browser-url-input" id="browserUrl" placeholder="أدخل عنوان URL أو ابحث">
+                </div>
+                <div class="panel-btn" id="browserClose">
+                    <i class="fas fa-times"></i>
+                </div>
+            </div>
+            <div class="browser-content">
+                <div class="browser-frame" id="browserFrame">
+                    <div class="browser-start">
+                        <div class="browser-icon">
+                            <i class="fas fa-globe"></i>
+                        </div>
+                        <input type="text" class="browser-search" id="browserSearch" placeholder="ابحث في الإنترنت...">
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- الإشعارات -->
+        <div class="notification" id="notification"></div>
+        
+        <!-- تسجيل الشاشة -->
+        <div class="recorder-indicator" id="recorderIndicator">
+            <i class="fas fa-circle"></i> <span>جاري التسجيل...</span>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
